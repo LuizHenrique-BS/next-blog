@@ -10,7 +10,7 @@ export default function HomePage() {
     <Container>
       <Header />
 
-      <Suspense>
+      <Suspense fallback={<SpinLoader />}>
         <PostFeatured />
       </Suspense>
 
