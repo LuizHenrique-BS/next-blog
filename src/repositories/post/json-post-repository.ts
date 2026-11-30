@@ -31,8 +31,6 @@ export class JsonPostRepository implements PostRepository {
   async findAllPublic(): Promise<PostModel[]> {
     await this.simulateWait();
 
-    console.log("find All Public!");
-
     const posts = await this.readFromDisk();
     return posts.filter((post) => post.published);
   }
