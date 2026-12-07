@@ -1,11 +1,13 @@
-import { findPostBySlugCached } from "@/lib/post/queries";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { findPostBySlugCached } from "@/lib/post/queries";
+import { SpinLoader } from "@/components/SpinLoader";
 
 type PostSlugPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export default async function PostSlugPage({ params }: PostSlugPageProps) {
+async function PostContent({ params }: PostSlugPageProps) {
   const { slug } = await params;
   let post;
 
@@ -21,5 +23,13 @@ export default async function PostSlugPage({ params }: PostSlugPageProps) {
     <div>
       <p>{post.title}</p>
     </div>
+  );
+}
+
+export default function PostSlugPage({ params }: PostSlugPageProps) {
+  return (
+    <Suspense fallback={<SpinLoader />}>
+      <PostContent params={params} />
+    </Suspense>
   );
 }
